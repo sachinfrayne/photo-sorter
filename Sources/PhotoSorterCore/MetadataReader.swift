@@ -2,15 +2,21 @@ import Foundation
 import ImageIO
 import AVFoundation
 
-struct MediaMetadata {
-    var date: Date?
-    var latitude: Double?
-    var longitude: Double?
+public struct MediaMetadata: Sendable {
+    public var date: Date?
+    public var latitude: Double?
+    public var longitude: Double?
+
+    public init(date: Date? = nil, latitude: Double? = nil, longitude: Double? = nil) {
+        self.date = date
+        self.latitude = latitude
+        self.longitude = longitude
+    }
 }
 
-enum MetadataReader {
+public enum MetadataReader {
 
-    static let videoExts: Set<String> = ["mp4", "mov", "m4v", "avi", "mkv", "3gp"]
+    public static let videoExts: Set<String> = ["mp4", "mov", "m4v", "avi", "mkv", "3gp"]
 
     private static let exifFormatter: DateFormatter = {
         let f = DateFormatter()
@@ -20,7 +26,7 @@ enum MetadataReader {
         return f
     }()
 
-    static func read(_ url: URL) async -> MediaMetadata {
+    public static func read(_ url: URL) async -> MediaMetadata {
         let ext = url.pathExtension.lowercased()
         let meta = videoExts.contains(ext) ? await readVideo(url) : readImage(url)
         if meta.date != nil {

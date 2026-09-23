@@ -99,3 +99,7 @@ automatically and uploads the DMG as a downloadable artifact.
 ```bash
 swift run
 ```
+
+## Licence
+
+Licensed under the [Apache License 2.0](LICENSE).

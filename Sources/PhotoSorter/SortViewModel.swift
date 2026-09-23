@@ -1,4 +1,5 @@
 import Foundation
+import PhotoSorterCore
 
 struct LogLine: Identifiable {
     let id = UUID()
@@ -16,7 +17,7 @@ final class SortViewModel: ObservableObject {
     @Published var progressTotal = 0
     @Published var lines: [LogLine] = []
 
-    private let engine = PhotoSorterEngine()
+    private let sorter = Sorter()
 
     init() {
         folderPath = SortViewModel.defaultSourceFolder()?.path ?? FileManager.default.homeDirectoryForCurrentUser.path
@@ -47,7 +48,7 @@ final class SortViewModel: ObservableObject {
         let source = URL(fileURLWithPath: path)
 
         Task {
-            let stats = await engine.run(
+            let stats = await sorter.run(
                 source: source,
                 log: { [weak self] text, tag in
                     self?.lines.append(LogLine(text: text, tag: tag))

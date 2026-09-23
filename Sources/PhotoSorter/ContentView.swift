@@ -1,4 +1,5 @@
 import SwiftUI
+import PhotoSorterCore
 import AppKit
 
 struct ContentView: View {
